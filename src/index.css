@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --grain-opacity: 0.35;
+}
+
+html.dark {
+  color-scheme: dark;
+  --grain-opacity: 0.18;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  background-color: #fbf7f0;
+  color: #241a12;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'ss01', 'ss02', 'cv11';
+  transition: background-color 600ms ease, color 600ms ease;
+}
+
+html.dark body {
+  background-color: #15100b;
+  color: #f6efe1;
+}
+
+/* Subtle paper grain over the entire app */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.40 0 0 0 0 0.20 0 0 0 0.10 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: var(--grain-opacity);
+  mix-blend-mode: multiply;
+}
+
+html.dark body::before {
+  mix-blend-mode: screen;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 81, 58, 0.25);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 81, 58, 0.45);
+  background-clip: padding-box;
+}
+
+/* Selection */
+::selection {
+  background: rgba(194, 133, 27, 0.25);
+  color: #241a12;
+}
+html.dark ::selection {
+  background: rgba(236, 187, 82, 0.30);
+  color: #fbf7f0;
+}
+
+@layer components {
+  .display-num {
+    font-family: 'Fraunces', Georgia, serif;
+    font-feature-settings: 'ss01', 'tnum';
+    letter-spacing: -0.015em;
+  }
+
+  .card-warm {
+    @apply rounded-2xl border border-walnut-700/10 bg-cream-50/80 backdrop-blur-sm shadow-soft;
+  }
+  html.dark .card-warm {
+    @apply border-cream-50/10 bg-ink-900/70;
+  }
+
+  .input-warm {
+    @apply w-full bg-cream-50/60 border border-walnut-700/15 rounded-xl px-4 py-3
+           text-walnut-900 placeholder-walnut-400
+           focus:outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20
+           transition-all duration-200;
+  }
+  html.dark .input-warm {
+    @apply bg-ink-800/60 border-cream-50/10 text-cream-50 placeholder-walnut-400;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl
+           px-5 py-3 font-medium tracking-tight
+           bg-walnut-900 text-cream-50
+           hover:bg-walnut-800 active:scale-[0.98]
+           shadow-warm transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  html.dark .btn-primary {
+    @apply bg-amber-300 text-ink-950 hover:bg-amber-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl
+           px-4 py-2.5 font-medium
+           text-walnut-700 hover:bg-walnut-700/5
+           transition-all duration-200;
+  }
+  html.dark .btn-ghost {
+    @apply text-cream-100 hover:bg-cream-50/5;
+  }
+
+  .label-warm {
+    @apply block text-xs uppercase tracking-[0.18em] font-medium text-walnut-500 mb-2;
+  }
+  html.dark .label-warm {
+    @apply text-walnut-300;
+  }
+}
+
+/* Recharts tooltip override */
+.recharts-default-tooltip {
+  background: rgba(251, 247, 240, 0.95) !important;
+  border: 1px solid rgba(36, 26, 18, 0.1) !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  box-shadow: 0 8px 24px rgba(36, 26, 18, 0.12) !important;
+  backdrop-filter: blur(8px);
+}
+html.dark .recharts-default-tooltip {
+  background: rgba(29, 22, 16, 0.95) !important;
+  border-color: rgba(246, 239, 225, 0.1) !important;
+  color: #f6efe1 !important;
+}
+
+/* No tap highlight on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
